@@ -598,7 +598,7 @@ print(chat(&quot;我們這組做什麼？&quot;))      # 它記得，因為整�
       <div class="code l"><span class="lbl">筆記本 ‧ GET /models</span><button class="copy" type="button">複製</button><pre>r = requests.get(&quot;https://api.groq.com/openai/v1/models&quot;, headers=headers)
 for m in r.json()[&quot;data&quot;]:
     print(m[&quot;id&quot;])</pre></div>
-      <p><b>再比一次</b>：筆記本「同一題問兩個模型」那一格，把同一句話丟給 <code>openai/gpt-oss-20b</code> 和 <code>openai/gpt-oss-120b</code>，比回答和秒數。清單裡有些模型你的方案不能用，會回 404，換一個名字就好。</p>
+      <p><b>再比一次</b>：筆記本「同一題問兩個模型」那一格，把同一句話丟給 <code>openai/gpt-oss-20b</code> 和 <code>openai/gpt-oss-120b</code>，比回答和秒數。清單裡有些不是聊天用的模型（語音、安全檢查），拿來問會回錯誤，換一個名字就好。</p>
       <p><b>換一家</b>：URL、金鑰、MODEL 三樣換掉，其他不動（對照表在「進階」分頁）。</p>
       <p class="pass">過關條件：兩個模型都回了話，而且你說得出哪一個比較快。接著到「技能卡」分頁，至少做完回 JSON 那一張。</p>
       <button class="cta" data-go="cards">去拿技能卡 →</button>
@@ -1003,7 +1003,8 @@ GROQ_API_KEY = os.environ[&quot;GROQ_API_KEY&quot;]</pre></div>
     <h2>常見問題</h2>
     <div class="cards">
       <div class="card plain"><h3>為什麼用 gpt-oss，不用別的？</h3><p>它是 OpenAI 釋出的開放模型，Groq 免費帳號就能用，模型和機房都在美國。專題如果要給學校或公部門用，常有不能用特定來源模型的規定，先選一個沒有爭議的；真的要換，改 MODEL 一行就好。</p></div>
-      <div class="card plain"><h3>清單裡有 Llama，為什麼打不通？</h3><p>有些模型要付費或企業方案才能用，免費帳號會回 404 或 400。用 GET /models 看到名字，不代表你的方案能呼叫，試一次就知道。</p></div>
+      <div class="card plain"><h3>清單裡有些模型，為什麼打不通？</h3><p>清單裡不全是聊天用的模型：whisper 是語音轉文字、orpheus 是文字轉語音、prompt-guard 是安全檢查，拿來聊天會回 400。模型名字打錯一個字則是 404。聊天請用 <code>openai/gpt-oss-20b</code> 或 <code>openai/gpt-oss-120b</code>。</p></div>
+      <div class="card plain"><h3>清單裡的 qwen 是什麼？可以用嗎？</h3><p>是阿里巴巴釋出的開放模型，Groq 也有提供，免費帳號打得通。專題如果有不能用特定來源模型的規定，就不要選它；今天統一用 gpt-oss。</p></div>
       <div class="card plain"><h3>我貼進去的資料會被拿去訓練嗎？</h3><p>免費方案不一定。付費或企業方案通常承諾不拿你的資料訓練。所以：個資去識別化、能公開的才貼。</p></div>
       <div class="card plain"><h3>會不會突然要錢？</h3><p>不會。Groq 免費方案沒有綁信用卡，超過額度只會回 429，不會扣款。</p></div>
       <div class="card plain"><h3>可以用 ChatGPT 的帳號嗎？</h3><p>ChatGPT 網頁帳號不是 API 金鑰。OpenAI 的 API 要另外申請、要綁信用卡；今天用 Groq 就是為了免費、不綁卡。</p></div>
